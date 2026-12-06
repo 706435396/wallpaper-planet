@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta id="metaDescription" name="description" content="Curated HD wallpapers in 10 languages. Browse, search, favorite and download 1920x1080 wallpapers on a fast, fully static site.">
+  <meta name="theme-color" content="#070a17">
+  <title>Wallpaper Planet · Free HD Wallpapers</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Wallpaper Planet">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 22l7-8 5 5 4-4 8 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="10" r="2.5" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-text"><strong data-i18n="brandName">Wallpaper Planet</strong><small data-i18n="brandSub">WALLPAPER PLANET</small></span>
+      </a>
+
+      <div class="header-actions">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="searchInput" type="search" placeholder="Search wallpapers, tags, colors..." data-i18n-placeholder="searchPlaceholder" autocomplete="off" aria-label="Search wallpapers">
+          <kbd>/</kbd>
+        </label>
+
+        <label class="lang-picker" title="Language" data-i18n-title="langLabel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          <select id="langSelect" aria-label="Language" data-i18n-aria="langLabel" data-i18n-title="langLabel"></select>
+        </label>
+
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light and dark theme" title="Toggle light and dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <a class="ghost-btn" href="#gallery"><span data-i18n="browse">Browse wallpapers</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="pulse-dot"></span> <span data-i18n="heroEyebrow">24 curated wallpapers · 1920 × 1080 HD · zero external links</span></span>
+        <h1 data-i18n-html="heroTitle">Make every screen wake-up<br><em>the start of a good mood</em></h1>
+        <p data-i18n="heroDesc">Nature, city nights, cosmos and abstract art. Open it, love it, download it locally.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#gallery"><span data-i18n="startExploring">Start exploring</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <button class="secondary-btn" id="randomBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3h4v4M3 21l18-18M21 17v4h-4M3 3l6 6m6 6l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-i18n="randomOne">Random pick</span>
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="statCount">24</strong><span data-i18n="statWallpapers">HD wallpapers</span></div>
+          <div><strong>6</strong><span data-i18n="statCategories">theme categories</span></div>
+          <div><strong>100%</strong><span data-i18n="statLocal">local static assets</span></div>
+        </div>
+      </div>
+
+      <div class="hero-preview">
+        <div class="preview-frame">
+          <img id="heroImage" src="images/full/01-aurora.jpg" alt="Featured wallpaper">
+          <div class="preview-overlay">
+            <span class="preview-tag" data-i18n="featuredToday">Featured today</span>
+            <div class="preview-meta">
+              <strong id="heroTitle">Aurora Realm</strong>
+              <span id="heroSub">Nature · 1920 × 1080</span>
+            </div>
+          </div>
+        </div>
+        <span class="preview-glow" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-i18n="galleryEyebrow">GALLERY / COLLECTION</span>
+          <h2 data-i18n="galleryTitle">Explore the collection</h2>
+        </div>
+        <div class="results-info"><span data-i18n="resultsPrefix"></span> <strong id="resultCount">24</strong> <span data-i18n="resultsSuffix">results</span></div>
+      </div>
+
+      <div class="filter-bar" id="categoryBar" role="group" aria-label="Categories"></div>
+
+      <div class="grid" id="wallpaperGrid"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="38" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="23" cy="26" r="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 45l13-13 8 8 7-6 12 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 data-i18n="emptyTitle">No wallpapers found</h3>
+        <p data-i18n="emptyDesc">Try a different keyword or category.</p>
+        <button class="secondary-btn" id="resetBtn" type="button" data-i18n="reset">Reset filters</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong data-i18n="brandName">Wallpaper Planet</strong>
+        <span data-i18n="footerTagline">Static only · no backend · no tracking · runs locally</span>
+      </div>
+      <div class="footer-note" data-i18n="footerNote">Images generated locally · 1920 × 1080 · ready for your desktop</div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Wallpaper preview" data-i18n-aria="previewLabel" hidden>
+    <div class="lightbox-backdrop" data-close></div>
+    <div class="lightbox-panel">
+      <button class="lightbox-close" type="button" data-close aria-label="Close preview" data-i18n-aria="closePreview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="lightbox-image-wrap">
+        <img id="lightboxImage" src="" alt="">
+      </div>
+      <aside class="lightbox-side">
+        <span class="eyebrow" id="lightboxCategory">Nature · Wallpaper details</span>
+        <h3 id="lightboxTitle">Wallpaper</h3>
+        <p class="lightbox-en" id="lightboxEn">Wallpaper</p>
+        <div class="detail-list">
+          <div><span data-i18n="resolution">Resolution</span><strong>1920 × 1080</strong></div>
+          <div><span data-i18n="format">Format</span><strong>JPG</strong></div>
+          <div><span data-i18n="size">Size</span><strong id="lightboxSize">Local original</strong></div>
+        </div>
+        <div class="tag-list" id="lightboxTags"></div>
+        <div class="lightbox-actions">
+          <a class="primary-btn" id="downloadBtn" href="#" download="wallpaper.jpg"><span data-i18n="downloadWallpaper">Download wallpaper</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5l5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <button class="secondary-btn" id="favoriteBtn" type="button">Favorite</button>
+          <button class="text-btn" id="copyBtn" type="button" data-i18n="copyLink">Copy link</button>
+        </div>
+      </aside>
+      <button class="lightbox-nav prev" id="prevBtn" type="button" aria-label="Previous" data-i18n-aria="prev">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="lightbox-nav next" id="nextBtn" type="button" aria-label="Next" data-i18n-aria="next">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="data/wallpapers.js"></script>
+  <script src="data/i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
